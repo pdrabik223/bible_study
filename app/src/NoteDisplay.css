@@ -1,18 +1,22 @@
 .notes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  gap: 16px;
+  column-width: 320px;
+  column-gap: 16px;
   margin: 24px 0;
   padding: 0 16px;
 }
 
 .note-card {
+  display: inline-block;
+  width: 100%;
   min-width: 0;
+  margin-bottom: 16px;
   padding: 18px;
   border: 1px solid #dedbd4;
   border-left-width: 4px;
   border-radius: 9px;
   box-shadow: 0 4px 14px rgb(52 54 46 / 6%);
+  break-inside: avoid;
+  vertical-align: top;
 }
 
 .note-card--law {
