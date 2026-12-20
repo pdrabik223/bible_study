@@ -1,0 +1,142 @@
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+  margin: 24px 0;
+  padding: 0 16px;
+}
+
+.note-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dedbd4;
+  border-left-width: 4px;
+  border-radius: 9px;
+  box-shadow: 0 4px 14px rgb(52 54 46 / 6%);
+}
+
+.note-card--law {
+  border-left-color: #bd5a53;
+}
+
+.note-card--contradiction {
+  border-left-color: #c49a36;
+}
+
+.note-card--prophecy {
+  border-left-color: #7aba80;
+}
+
+.note-card--general-fact {
+  border-left-color: #416bd3;
+}
+
+.note-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: #74776f;
+  font-size: 12px;
+}
+
+.note-card__type {
+  color: #35483a;
+  font-weight: 700;
+}
+
+.note-card__id-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.note-card__id {
+  margin: 0;
+  color: #77796f;
+  font-size: 14px;
+}
+
+.note-card__id code {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f0f2ec;
+  color: #536e57;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.note-card__comment {
+  margin: 14px 0 0;
+  color: #40463f;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.note-card__comment > :first-child {
+  margin-top: 0;
+}
+
+.note-card__comment > :last-child {
+  margin-bottom: 0;
+}
+
+.note-card__comment ul,
+.note-card__comment ol {
+  padding-left: 22px;
+}
+
+.note-card__comment a {
+  color: #536e57;
+  font-weight: 700;
+  text-decoration-color: #536e57;
+  text-underline-offset: 2px;
+}
+
+.note-card__comment blockquote {
+  margin-left: 0;
+  padding-left: 12px;
+  border-left: 2px solid #d5d9d0;
+  color: #6f726b;
+}
+
+.note-card__comment pre {
+  overflow-x: auto;
+  padding: 10px;
+  border-radius: 5px;
+  background: rgb(52 54 46 / 7%);
+}
+
+.note-card__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.note-card__edit,
+.note-card__delete {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #d5d9d0;
+  border-radius: 6px;
+  background: rgb(255 254 250 / 75%);
+  color: #35483a;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.note-card__edit:hover {
+  background: #edf0e9;
+}
+
+.note-card__delete {
+  border-color: #e2c3bf;
+  color: #a43e37;
+}
+
+.note-card__delete:hover {
+  background: #f9e9e7;
+}

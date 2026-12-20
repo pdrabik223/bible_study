@@ -1,0 +1,363 @@
+.notes-search {
+  max-width: 620px;
+  margin: 28px auto 0;
+}
+
+.notes-search > label {
+  display: block;
+  margin-bottom: 8px;
+  color: #35483a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.notes-search__controls {
+  display: flex;
+  gap: 8px;
+}
+
+.notes-search__controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d5d9d0;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #40463f;
+  font: inherit;
+}
+
+.notes-search__controls input:focus-visible {
+  border-color: #607d63;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(96 125 99 / 16%);
+}
+
+.notes-search__controls button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #d5d9d0;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #35483a;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.notes-search__controls button:hover {
+  background: #edf0e9;
+}
+
+.notes-search__controls .notes-search__add {
+  flex: 0 0 auto;
+  border-color: #314d3d;
+  background: #314d3d;
+  color: #fffefa;
+}
+
+.notes-search__controls .notes-search__add:hover {
+  background: #263f31;
+}
+
+.notes-search > p {
+  margin: 7px 0 0;
+  color: #77796f;
+  font-size: 12px;
+}
+
+.notes-search__settings {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.notes-search__controls .notes-search__settings-toggle {
+  display: grid;
+  width: 44px;
+  place-items: center;
+  padding: 9px;
+}
+
+.notes-search__settings-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.notes-search__settings-popup {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(250px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid #d5d9d0;
+  border-radius: 9px;
+  background: #fffefa;
+  box-shadow: 0 10px 28px rgb(52 54 46 / 16%);
+}
+
+.notes-search__settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.notes-search__settings-header h2 {
+  margin: 0;
+  color: #29372f;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.notes-search__controls .notes-search__settings-close {
+  display: grid;
+  width: 30px;
+  min-height: 30px;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.notes-search__backup-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.notes-search__backup-actions button,
+.notes-search__backup-actions label {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid #d5d9d0;
+  border-radius: 6px;
+  background: #fffefa;
+  color: #35483a;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.notes-search__backup-actions button:hover,
+.notes-search__backup-actions label:hover {
+  background: #edf0e9;
+}
+
+.notes-search__backup-actions .notes-search__delete {
+  border-color: #e2c3bf;
+  background: #fff8f7;
+  color: #a43e37;
+}
+
+.notes-search__backup-actions .notes-search__delete:hover:not(:disabled) {
+  background: #f9e9e7;
+}
+
+.notes-search__backup-actions .notes-search__delete:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.notes-search__upload-input {
+  display: none;
+}
+
+.notes-search__backup-feedback--success {
+  color: #536e57 !important;
+}
+
+.notes-search__backup-feedback--error {
+  color: #a43e37 !important;
+}
+
+.notes-search__empty {
+  margin: 24px 0;
+  color: #74776f;
+}
+
+.note-form__eyebrow {
+  margin: 0 0 8px;
+  color: #71806e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.note-form-dialog-backdrop,
+.note-confirmation-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(28 36 30 / 48%);
+}
+
+.note-form-dialog {
+  width: min(800px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #e8e4dc;
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.note-form-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.note-form-dialog__header h2 {
+  margin: 0;
+  color: #29372f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.note-form-dialog .note-form {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.note-form-dialog__error {
+  margin: 0 0 18px;
+  color: #a43e37;
+  font-size: 14px;
+}
+
+.note-confirmation {
+  width: min(420px, 100%);
+  padding: 28px;
+  border: 1px solid #e8e4dc;
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.note-confirmation code {
+  display: block;
+  margin: 18px 0;
+  padding: 12px;
+  border: 1px solid #e8e4dc;
+  border-radius: 7px;
+  background: #f5f3ee;
+  color: #314d3d;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.note-confirmation button {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #314d3d;
+  border-radius: 7px;
+  background: #314d3d;
+  color: #fffefa;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.note-delete-confirmation-backdrop {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(28 36 30 / 52%);
+}
+
+.note-delete-confirmation {
+  width: min(440px, 100%);
+  padding: 28px;
+  border: 1px solid #e8e4dc;
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 22%);
+}
+
+.note-delete-confirmation h2 {
+  margin: 0;
+  color: #29372f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.note-delete-confirmation > p:not(.note-form__eyebrow) {
+  color: #74776f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.note-delete-confirmation__actions {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.note-delete-confirmation__actions button {
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid #d5d9d0;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #35483a;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.note-delete-confirmation__actions button:last-child {
+  border-color: #a43e37;
+  background: #a43e37;
+  color: #fffefa;
+}
+
+.note-delete-confirmation--reload .note-delete-confirmation__actions button:last-child {
+  border-color: #314d3d;
+  background: #314d3d;
+}
+
+.note-delete-confirmation__actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.note-delete-confirmation__error {
+  color: #a43e37 !important;
+}
+
+.note-dialog__close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border: 1px solid #d5d9d0;
+  border-radius: 50%;
+  background: #fffefa;
+  color: #536e57;
+  cursor: pointer;
+}
