@@ -1,8 +1,17 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import CodeMirror from 'codemirror';
+import CodeMirrorSpellChecker from 'codemirror-spell-checker';
+import 'codemirror/addon/display/placeholder';
+import 'codemirror/addon/mode/overlay';
+import 'codemirror/mode/markdown/markdown';
+import 'codemirror/lib/codemirror.css';
+import 'codemirror-spell-checker/src/css/spell-checker.css';
 import { FiX } from 'react-icons/fi';
 import './NoteInput.css'
 import { Book as BibleBooks, NoteType, NoteTypeToString, type Note } from './definitions'
 import { getBibleGatewayLink } from './App';
+
+CodeMirrorSpellChecker({ codeMirrorInstance: CodeMirror });
 
 
 
@@ -19,7 +28,9 @@ export const NoteInput = (props: NoteInputProps) => {
         type: props.initialNote?.type ?? NoteType.GeneralFact,
         comment_md: props.initialNote?.comment_md ?? "",
     }));
-    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const initialCommentRef = useRef(formData.comment_md);
+    const editorContainerRef = useRef<HTMLDivElement>(null);
+    const editorRef = useRef<CodeMirror.Editor | null>(null);
     const referenceSelectionRef = useRef<{ start: number; end: number } | null>(null);
     const [isReferenceDialogOpen, setIsReferenceDialogOpen] = useState(false);
     const [reference, setReference] = useState({
@@ -29,31 +40,74 @@ export const NoteInput = (props: NoteInputProps) => {
         endVerse: '',
     });
     const [referenceError, setReferenceError] = useState<string | null>(null);
+    const [descriptionError, setDescriptionError] = useState(false);
+
+    useEffect(() => {
+        const container = editorContainerRef.current;
+        if (!container) return;
+
+        const editorOptions: CodeMirror.EditorConfiguration & { backdrop: string; placeholder: string } = {
+            value: initialCommentRef.current,
+            mode: 'spell-checker',
+            backdrop: 'markdown',
+            placeholder: 'Write your note...',
+            lineWrapping: true,
+        };
+        const editor = CodeMirror(container, editorOptions);
+        const inputField = editor.getInputField();
+        inputField.id = 'note-description';
+        inputField.lang = 'en';
+        inputField.spellcheck = false;
+        editorRef.current = editor;
+
+        const handleChange = (instance: CodeMirror.Editor) => {
+            const comment = instance.getValue();
+            if (comment.length > 0) {
+                setDescriptionError(false);
+                inputField.removeAttribute('aria-describedby');
+            }
+            setFormData((previous) => previous.comment_md === comment
+                ? previous
+                : { ...previous, comment_md: comment });
+        };
+        editor.on('change', handleChange);
+
+        return () => {
+            editor.off('change', handleChange);
+            editor.getWrapperElement().remove();
+            editorRef.current = null;
+        };
+    }, []);
 
     const applyMarkdown = (before: string, after: string, placeholder: string) => {
-        const textarea = textareaRef.current;
-        if (!textarea) return;
+        const editor = editorRef.current;
+        if (!editor) return;
 
-        const { selectionStart, selectionEnd } = textarea;
-        const selectedText = formData.comment_md.slice(selectionStart, selectionEnd);
+        const selectionStart = editor.indexFromPos(editor.getCursor('from'));
+        const selectionEnd = editor.indexFromPos(editor.getCursor('to'));
+        const selectedText = editor.getSelection();
         const text = selectedText || placeholder;
         const updatedComment = formData.comment_md.slice(0, selectionStart)
             + before + text + after
             + formData.comment_md.slice(selectionEnd);
 
-        setFormData((previous) => ({ ...previous, comment_md: updatedComment }));
+        editor.setValue(updatedComment);
         requestAnimationFrame(() => {
-            textarea.focus();
+            editor.focus();
             const selectedStart = selectionStart + before.length;
-            textarea.setSelectionRange(selectedStart, selectedStart + text.length);
+            editor.setSelection(
+                editor.posFromIndex(selectedStart),
+                editor.posFromIndex(selectedStart + text.length),
+            );
         });
     };
 
     const prefixLines = (prefix: string) => {
-        const textarea = textareaRef.current;
-        if (!textarea) return;
+        const editor = editorRef.current;
+        if (!editor) return;
 
-        const { selectionStart, selectionEnd } = textarea;
+        const selectionStart = editor.indexFromPos(editor.getCursor('from'));
+        const selectionEnd = editor.indexFromPos(editor.getCursor('to'));
         const lineStart = formData.comment_md.lastIndexOf('\n', selectionStart - 1) + 1;
         const nextLineBreak = formData.comment_md.indexOf('\n', selectionEnd);
         const lineEnd = nextLineBreak === -1 ? formData.comment_md.length : nextLineBreak;
@@ -63,19 +117,25 @@ export const NoteInput = (props: NoteInputProps) => {
             + prefixedLines
             + formData.comment_md.slice(lineEnd);
 
-        setFormData((previous) => ({ ...previous, comment_md: updatedComment }));
+        editor.setValue(updatedComment);
         requestAnimationFrame(() => {
-            textarea.focus();
+            editor.focus();
             const hasSelection = selectionStart !== selectionEnd;
             const selectedStart = hasSelection ? lineStart : lineStart + prefix.length;
-            textarea.setSelectionRange(selectedStart, hasSelection ? lineStart + prefixedLines.length : selectedStart);
+            editor.setSelection(
+                editor.posFromIndex(selectedStart),
+                editor.posFromIndex(hasSelection ? lineStart + prefixedLines.length : selectedStart),
+            );
         });
     };
 
     const openReferenceDialog = () => {
-        const textarea = textareaRef.current;
-        referenceSelectionRef.current = textarea
-            ? { start: textarea.selectionStart, end: textarea.selectionEnd }
+        const editor = editorRef.current;
+        referenceSelectionRef.current = editor
+            ? {
+                start: editor.indexFromPos(editor.getCursor('from')),
+                end: editor.indexFromPos(editor.getCursor('to')),
+            }
             : null;
         setReferenceError(null);
         setIsReferenceDialogOpen(true);
@@ -112,19 +172,28 @@ export const NoteInput = (props: NoteInputProps) => {
             + markdownLink
             + formData.comment_md.slice(end);
 
-        setFormData((previous) => ({ ...previous, comment_md: updatedComment }));
+        const editor = editorRef.current;
+        if (editor) editor.setValue(updatedComment);
         referenceSelectionRef.current = null;
         setIsReferenceDialogOpen(false);
         setReferenceError(null);
         requestAnimationFrame(() => {
-            textareaRef.current?.focus();
-            textareaRef.current?.setSelectionRange(start + markdownLink.length, start + markdownLink.length);
+            editor?.focus();
+            const cursor = editor?.posFromIndex(start + markdownLink.length);
+            if (cursor) editor?.setCursor(cursor);
         });
     };
 
     return <>
         <form className="note-form" onSubmit={(event) => {
             event.preventDefault();
+            if (formData.comment_md.length === 0) {
+                setDescriptionError(true);
+                editorRef.current?.getInputField().setAttribute('aria-describedby', 'note-description-error');
+                editorRef.current?.focus();
+                return;
+            }
+            setDescriptionError(false);
             if (props.addNoteFunction(formData, props.initialNote?.id)) {
                 props.onCancel();
             }
@@ -186,22 +255,8 @@ export const NoteInput = (props: NoteInputProps) => {
                     <button type="button" onClick={() => applyMarkdown('`', '`', 'code')} aria-label="Inline code" title="Inline code">Code</button>
                     <button type="button" onClick={openReferenceDialog} aria-label="Insert Bible reference" title="Insert Bible reference">Bible ref</button>
                 </div>
-                <textarea
-                    ref={textareaRef}
-                    id="note-description"
-                    name="description"
-                    value={formData.comment_md}
-                    onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
-                        setFormData((prev) => ({
-                            oxford_annotated_bible_NRSV_page: prev.oxford_annotated_bible_NRSV_page,
-                            type: prev.type,
-                            comment_md: e.target.value,
-                        }));
-                    }}
-                    placeholder="Write your note..."
-                    aria-describedby="note-description-hint"
-                    required
-                />
+                <div ref={editorContainerRef} className="note-form__editor" />
+                {descriptionError && <p id="note-description-error" className="note-form__error" role="alert">Enter a description for this note.</p>}
             </div>
 
             <div className="note-form__actions">

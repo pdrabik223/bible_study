@@ -29,7 +29,7 @@
 
 .note-form__field select,
 .note-form__field input,
-.note-form__field textarea {
+.note-form__editor {
   width: 100%;
   border: 1px solid #d5d9d0;
   border-radius: 7px;
@@ -45,23 +45,46 @@
   padding: 10px 12px;
 }
 
-.note-form__field textarea {
+.note-form__editor {
   min-height: 190px;
-  padding: 13px 14px;
-  line-height: 1.55;
-  resize: vertical;
+  overflow: hidden;
 }
 
 .note-form__field select:focus-visible,
 .note-form__field input:focus-visible,
-.note-form__field textarea:focus-visible {
+.note-form__editor:focus-within {
   border-color: #607d63;
   outline: none;
   box-shadow: 0 0 0 3px rgb(96 125 99 / 16%);
 }
 
-.note-form__field textarea::placeholder {
+.note-form__editor .CodeMirror {
+  height: auto;
+  min-height: 190px;
+  padding: 13px 14px;
+  border: 0;
+  background: transparent;
+  color: #40463f;
+  font: inherit;
+  line-height: 1.55;
+}
+
+.note-form__editor .CodeMirror-lines {
+  padding: 0;
+}
+
+.note-form__editor .CodeMirror-scroll {
+  min-height: 162px;
+}
+
+.note-form__editor .CodeMirror-placeholder {
   color: #9a9b94;
+}
+
+.note-form__error {
+  margin: 0;
+  color: #a43e37;
+  font-size: 13px;
 }
 
 .note-form__description {

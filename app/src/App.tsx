@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { FiSettings, FiX } from 'react-icons/fi';
 import './App.css'
 import { NoteType, type Book, type Note } from './definitions'
 import { NoteDisplay } from './NoteDisplay';
-import { NoteInput } from './NoteInput';
 import publicJsonFiles from 'virtual:public-json-files';
+
+const NoteInput = lazy(() => import('./NoteInput').then(({ NoteInput: component }) => ({ default: component })));
 
 
 
@@ -601,15 +602,17 @@ function App() {
               <h2 id="note-form-dialog-title">{editingNote ? 'Edit note' : 'Add a note'}</h2>
             </div>
             {storageError && <p className="note-form-dialog__error" role="alert">{storageError}</p>}
-            <NoteInput
-              key={editingNote?.id ?? 'new-note'}
-              initialNote={editingNote ?? undefined}
-              addNoteFunction={addNote}
-              onCancel={() => {
-                setIsNoteFormOpen(false);
-                setEditingNote(null);
-              }}
-            />
+            <Suspense fallback={<p role="status">Loading note editor...</p>}>
+              <NoteInput
+                key={editingNote?.id ?? 'new-note'}
+                initialNote={editingNote ?? undefined}
+                addNoteFunction={addNote}
+                onCancel={() => {
+                  setIsNoteFormOpen(false);
+                  setEditingNote(null);
+                }}
+              />
+            </Suspense>
           </section>
         </div>
       )}
