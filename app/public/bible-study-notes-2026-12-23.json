@@ -1,0 +1,48 @@
+{
+  "format": "bible-study-notes",
+  "version": 1,
+  "notes": [
+    {
+      "oxford_annotated_bible_NRSV_page": 1,
+      "type": "GENERAL FACT",
+      "comment_md": "***Torah*** is often understood as the law of the god, it is scholarly consensus that Pentateuch, describes law given to Moses from god.",
+      "id": "0HQL"
+    },
+    {
+      "oxford_annotated_bible_NRSV_page": 4,
+      "type": "GENERAL FACT",
+      "comment_md": "Moses never written books of old testament and he is attributed to write Pentateuch, because it was cool to have a book written by famous person in times of Greco-Roman period. \n\nIt is also ironic, since in those books, also describe death of  Moses.  ",
+      "id": "0Q8K"
+    },
+    {
+      "oxford_annotated_bible_NRSV_page": 7,
+      "type": "GENERAL FACT",
+      "comment_md": "German scholarship dates fragments of Genesis to 10 000 BCE. One segment written during rain of David or Solomon, second written in 8 century BCE  \n\nSimilarity between stories of `Abraham in Philistia (20.1-18) (21.22-34)` and `Issac (26.6-33)`. This is due to the fact that books were written over many centuries, and written down from oral traditions.  ",
+      "id": "00P5"
+    },
+    {
+      "oxford_annotated_bible_NRSV_page": 1,
+      "type": "GENERAL FACT",
+      "comment_md": "**Create notes:** notes link page in physical book with additional info. Comments support Markdown, and easy [BibleGateway](https://www.biblegateway.com/) passage link for additional context.\n- **Browse and search:** Search by note ID, type or content. Search implements classic 'closest string search' no fancy RAG stuff. \n- **Edit and delete:** Manage notes, data is stored in browser cookies.\n- **Back up and restore:** app supports downloading add offline storage of notes.\n- **Manage defaults:** Settings lets you load the bundled starter notes prepared by me!.",
+      "id": "0W7Y"
+    },
+    {
+      "oxford_annotated_bible_NRSV_page": 1,
+      "type": "GENERAL FACT",
+      "comment_md": "In the time of Hebrew bible, gods were much closer to human beings than in later traditions. Similarly with yahweh, he had human characteristics and emotions just like Greek canon or Norse gods.   ",
+      "id": "0R65"
+    },
+    {
+      "oxford_annotated_bible_NRSV_page": 1,
+      "type": "GENERAL FACT",
+      "comment_md": "Ok, so the link to the oral bris: is [here](https://www.nyc.gov/site/doh/health/health-topics/safe-bris.page) source: nyc.gov ",
+      "id": "0FK5"
+    },
+    {
+      "oxford_annotated_bible_NRSV_page": 1,
+      "type": "GENERAL FACT",
+      "comment_md": "Modern scholars are almost certain that god's name should be pronounced Yahweh, even tho original Hebrew texts did not use vowels in righting, so oldest manuscripts read \"YHWH\".  \n\nSituation was also complicated by the fact that god's name was to sacred to be pronounced.\n\nOrigins of other names attached to god figure:\n\n- ***Adonai*** in Hebrew means Lord\n- ***Elohim*** in Hebrew means God, this is different from ***Ēl ʻElyōn***.  This translates to \"God Most High found in [Genesis 14:18-20](https://www.biblegateway.com/passage/?search=Genesis%2014:18-20&version=NRSVUE) \n- In Ancient Greek ***Kyrios*** translates to Lord\n- Similarly in Latin ***Dominus*** means Lord\n\n***Jehovah*** comes from later medieval tradition and it's a poor attempt at adding vowels to original \"YHWH\" text.",
+      "id": "0WHW"
+    }
+  ]
+}
